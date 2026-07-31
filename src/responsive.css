@@ -1,0 +1,139 @@
+/* =====================================================================
+   Matt Dustin — Responsive rules
+   Desktop (>=1601px) matches the original Figma layout exactly. Below that we scale + stack.
+   ===================================================================== */
+
+/* ---- Large desktop down to ~1400 : gentle down-scale of oversized type ---- */
+@media (max-width:1500px){
+    .hero-title{ font-size:120px; }
+    .footer-watermark{ font-size:220px; }
+    .site-footer{ padding:80px 60px 200px; }
+    .footer-inner{ width:100%; }
+}
+
+@media (max-width:1300px){
+    .hero-title{ font-size:104px; }
+    .hero-photo{ width:720px; height:660px; margin-right:-48px; }
+    .service-body h3{ width:300px; font-size:28px; }
+    .service-body p{ width:auto; }
+    .footer-watermark{ font-size:180px; }
+    .testimonial-grid{ grid-template-columns:repeat(2,1fr); }
+}
+
+/* ============================ TABLET (<=1024) ============================ */
+@media (max-width:1024px){
+
+    /* --- mobile nav --- */
+    .nav-toggle{ display:flex; z-index:120; }
+    .header-cta{ display:none; }
+    .main-nav{
+        position:fixed;
+        inset:0 0 0 auto;
+        width:min(360px,82vw);
+        background:rgba(10,11,8,.98);
+        backdrop-filter:blur(18px);
+        border-left:1px solid rgba(255,255,255,.08);
+        transform:translateX(105%);
+        transition:transform .4s cubic-bezier(.7,0,.2,1);
+        padding:110px 40px 40px;
+        z-index:110;
+    }
+    .main-nav.open{ transform:translateX(0); box-shadow:-30px 0 80px rgba(0,0,0,.5); }
+    .main-nav ul{ flex-direction:column; align-items:flex-start; gap:28px; }
+    .main-nav a{ font-size:24px; }
+    body.menu-open{ overflow:hidden; }
+
+    /* --- hero --- */
+    .hero{ padding-top:160px; }
+    .hero-inner{ flex-direction:column; align-items:flex-start; gap:48px; min-height:0; }
+    .hero-copy{ width:100%; max-width:100%; gap:40px; }
+    .hero-title{ font-size:96px; white-space:normal; }
+    .hero-photo{
+        position:static; right:auto; bottom:auto;
+        width:100%; max-width:560px; height:auto; aspect-ratio:858/773;
+        margin:0 auto; align-self:center;
+    }
+    .marquee{ height:240px; }
+
+    /* --- about --- */
+    .about-inner{ flex-direction:column; gap:48px; }
+    .about-photo-wrap{ width:100%; max-width:560px; height:auto; aspect-ratio:680/817; margin-inline:auto; }
+    .about-copy{ width:100%; }
+    .about-title{ font-size:48px; }
+
+    /* --- services --- */
+    .service-body{ flex-direction:column; align-items:flex-start; gap:12px; }
+    .service-body h3{ width:auto; }
+
+    /* --- testimonials --- */
+    .testimonial-grid{ grid-template-columns:1fr; }
+
+    /* --- contact --- */
+    .contact-top{ flex-direction:column; gap:32px; }
+    .contact-title{ width:auto; }
+
+    /* --- footer --- */
+    .site-footer{ padding:70px 40px 160px; }
+    .footer-top{ flex-direction:column; gap:48px; }
+    .footer-brand{ width:100%; max-width:505px; }
+    .footer-cols{ gap:48px 40px; flex-wrap:wrap; flex-shrink:1; }
+    .footer-col:nth-child(1),
+    .footer-col:nth-child(3){ width:auto; }
+    .footer-watermark{ font-size:140px; bottom:-60px; }
+
+    /* --- section rhythm --- */
+    .section-title, .contact-title{ font-size:46px; }
+    .about, .services, .testimonials, .newsletter, .contact{ padding:80px 0; }
+}
+
+/* ============================ MOBILE (<=768) ============================ */
+@media (max-width:768px){
+    .hero-title{ font-size:64px; }
+    .hero-roles{ flex-wrap:wrap; gap:14px; }
+    .hero-roles span{ font-size:22px; }
+    .hero-badge span{ font-size:18px; }
+
+    .marquee{ height:200px; }
+    .marquee-item span{ font-size:36px; }
+    .marquee-item img{ width:36px; height:36px; }
+    .marquee-band{ width:1600px; }
+
+    .about-title{ font-size:38px; }
+    .about-desc, .section-sub,
+    .contact-top .right p, .footer-brand p{ font-size:18px; }
+
+    .section-title, .contact-title{ font-size:36px; }
+    .section-head{ gap:16px; }
+
+    .service-row{ gap:20px; padding:20px; }
+    .service-row .num{ width:52px; height:52px; font-size:18px; }
+    .service-body h3{ font-size:24px; }
+    .service-arrow{ width:44px; height:44px; }
+    .service-arrow img{ width:28px; height:28px; }
+
+    .testimonial-card p{ font-size:18px; }
+    .newsletter-inner{ padding:36px 28px; }
+    .newsletter-form{ width:100%; }
+    .newsletter-form input{ width:100%; }
+
+    .form-row{ flex-direction:column; }
+    .contact-form input, .contact-form textarea{ font-size:18px; padding:16px 22px; }
+
+    .site-footer{ padding:60px 24px 130px; }
+    .footer-cols{ flex-direction:column; gap:36px; }
+    .footer-col h4{ font-size:20px; }
+    .footer-col ul a, .contact-line span{ font-size:18px; }
+    .footer-watermark{ font-size:90px; bottom:-30px; }
+    .footer-brand h3{ font-size:26px; }
+}
+
+/* ============================ SMALL (<=430) ============================ */
+@media (max-width:430px){
+    .hero-title{ font-size:52px; }
+    .about-title{ font-size:30px; }
+    .section-title, .contact-title{ font-size:30px; }
+    .marquee-item span{ font-size:28px; }
+    .footer-watermark{ font-size:64px; }
+    .btn{ font-size:18px; height:52px; padding:0 20px; }
+    .stat-card{ min-width:100%; }
+}
